@@ -1,0 +1,58 @@
+# Recorded results
+
+`bc7e_expected.txt` is what the original `bc7e.ispc` makes of made-up blocks, as
+`compare/dump_bc7e.cpp` prints it: a hash of the packed blocks for each of the seven profiles
+with each error measure, then one for 3,000 blocks packed with made-up settings.
+`tests/bc7e_golden.rs` checks that the port prints the same, so `cargo test` shows a change
+without the ISPC compiler at hand.
+
+To make it again, run the comparison once (it builds the reference), then the reference by
+itself:
+
+    compare/compare.sh <checkout of bc7enc_rdo> 3000 1 "bc7e_presets"
+    ref="${TMPDIR:-/tmp}/rustbcx-compare/dump-ispc"
+    "$ref" bc7e_presets 1 300 > tests/data/bc7e_expected.txt
+    "$ref" bc7e_settings 1 3000 >> tests/data/bc7e_expected.txt
+
+`ert_expected.txt` is what bc7enc_rdo's C++ makes of made-up blocks put through its entropy
+reduction transform, as `compare/dump.cpp` prints it; `tests/ert_golden.rs` checks that the port
+prints the same. To make it again:
+
+    compare/compare.sh <checkout of bc7enc_rdo> 3000 1 "ert"
+    ref="${TMPDIR:-/tmp}/rustbcx-compare/dump-cpp"
+    for run in "3 1200" "7 600" "12 900"; do "$ref" ert $run; done > tests/data/ert_expected.txt
+
+`rdo_expected.txt` is what bc7enc_rdo's image encoder makes of made-up images, with bc7e.ispc
+built the strict way for part of the BC7; `tests/rdo_golden.rs` checks that the port prints the
+same. To make it again:
+
+    compare/compare.sh <checkout of bc7enc_rdo> 3000 1 "rdo rdo_bc7e"
+    tmp="${TMPDIR:-/tmp}/rustbcx-compare"
+    { "$tmp/dump-cpp" rdo 9 800; "$tmp/dump-cpp-bc7e" rdo_bc7e 2 800; "$tmp/dump-cpp-bc7e" rdo_bc7e 14 800; } > tests/data/rdo_expected.txt
+
+`bc6h_expected.txt` is what bcdec makes of made-up BC6H blocks, and what the ISPC Texture
+Compressor's BC6H packer, built the strict way, makes of made-up HDR pixels;
+`tests/bc6h_golden.rs` checks that the port prints the same. To make it again:
+
+    BCDEC=<folder holding bcdec.h> ISPCTC=<checkout of ISPCTextureCompressor> \
+        compare/compare.sh <checkout of bc7enc_rdo> 3000 1 "bc6h_unpack bc6h_pack"
+    tmp="${TMPDIR:-/tmp}/rustbcx-compare"
+    { "$tmp/dump-bc6h" bc6h_unpack 5 20000; "$tmp/dump-bc6h" bc6h_unpack 11 20000; "$tmp/dump-bc6h-ispc" bc6h_pack 4 1500; } > tests/data/bc6h_expected.txt
+
+`bc2_expected.txt` is what bc7enc_rdo's rgbcx and bcdec together make of made-up BC2 blocks and
+pixels, as `compare/dump.cpp` built with bcdec prints it; `tests/bc2_golden.rs` checks that the
+crate prints the same. To make it again:
+
+    BCDEC=<folder holding bcdec.h> compare/compare.sh <checkout of bc7enc_rdo> 3000 1 "bc2"
+    ref="${TMPDIR:-/tmp}/rustbcx-compare/dump-cpp-bc2"
+    { "$ref" bc2 6 20000; "$ref" bc2 13 20000; } > tests/data/bc2_expected.txt
+
+`bc6h_enc_expected.txt` is what bc6h_enc.h makes of made-up HDR pixels, as
+`compare/dump_bc6h_enc.cpp` prints it; `tests/bc6h_enc_golden.rs` checks that the port prints
+the same. To make it again:
+
+    BC6HENC=<folder holding bc6h_enc.h> compare/compare.sh <checkout of bc7enc_rdo> 3000 1 "bc6h_enc"
+    "${TMPDIR:-/tmp}/rustbcx-compare/dump-bc6h-enc" bc6h_enc 9 240 > tests/data/bc6h_enc_expected.txt
+
+No texture or picture from anywhere is in this repository: every block the tests and the
+comparison pack, and every file they read, is made up from a seed.

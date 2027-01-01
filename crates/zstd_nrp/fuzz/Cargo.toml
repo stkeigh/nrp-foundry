@@ -1,0 +1,28 @@
+[package]
+name = "zstd_nrp-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+zstd_nrp = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "decompress_untrusted"
+path = "fuzz_targets/decompress_untrusted.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "roundtrip_stream_and_dict"
+path = "fuzz_targets/roundtrip_stream_and_dict.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,8 @@
+# Commits that only reformat, which `git blame` skips. GitHub reads this file; locally:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format the crate with rustfmt
+445be88599d48463802078469b0dd57474413c8b
+
+# Move to the 2024 edition (rustfmt's 2024 style)
+25f64d43c45fa4e9586b6a72346cfe1b0f8f4d6d

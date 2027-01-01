@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="NRP Foundry">
 <meta property="og:title" content="NRP Foundry: native Rust ports of C libraries">
 <meta property="og:description" content="Native Rust ports of libdeflate, miniz, zstd, zfp, stb_image, tinyexr, OpenEXR, libogg, stb_vorbis, libtheora and more: bit-identical to the originals, in safe Rust.">
-<meta property="og:image" content="https://nrp-foundry.github.io/assets/og.png">
+<meta property="og:image" content="https://stkeights.github.io/nrp-foundry/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The NRP Foundry logo: a cast-iron cog around a pour of molten metal">
@@ -53,7 +53,7 @@
       <a href="#crates"><span class="nav-text">Crates</span></a>
       <a href="#why"><span class="nav-text">Why</span></a>
       <a href="#method"><span class="nav-text">How it's checked</span></a>
-      <a href="https://github.com/nrp-foundry" aria-label="NRP Foundry on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://github.com/stkeights/nrp-foundry" aria-label="NRP Foundry on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
     </nav>
   </div>
@@ -66,7 +66,7 @@
       <p class="lede">NRP Foundry makes native Rust ports of the C libraries that games, tools and pipelines are built on. Each one produces the same bytes as its original, with no <code>unsafe</code>, no C compiler and no build script.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#crates">Browse the crates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="https://github.com/nrp-foundry"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/stkeights/nrp-foundry"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a>
       </div>
     </div>
     <svg class="ladle" viewBox="0 0 440 400" role="img" aria-label="A crucible pouring molten metal into an ingot mould">
@@ -106,83 +106,83 @@
   <div class="section-head"><span class="stamp">The crates</span><h2>Thirteen castings</h2>
   <p>Each crate is a port of one library, named for it with an <code>_nrp</code> suffix: native Rust port.</p></div>
   <ul class="jump"><li><a href="#compression">Compression</a></li><li><a href="#images">Images & textures</a></li><li><a href="#audio-video">Audio & video</a></li></ul><div class="category" id="compression"><div class="category-head"><h3>Compression</h3><p>DEFLATE, zlib, gzip, .zip, Zstandard and ZFP.</p></div><div class="cards"><article class="card">
-  <div class="card-top"><h4><a href="crates/libdeflate_nrp/">libdeflate_nrp</a></h4><span class="version">v0.4</span></div>
+  <div class="card-top"><h4><a href="crates/libdeflate_nrp/">libdeflate_nrp</a></h4><span class="version">v0.4.1</span></div>
   <p class="port">Port of <b>libdeflate</b> 1.26</p>
   <p class="desc">DEFLATE, zlib and gzip, bit-identical to libdeflate at levels 0 and 2–9, with near-optimal levels 10–12.</p>
   <ul class="chips"><li class="chip">MIT</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/libdeflate_nrp">Docs</a><a href="https://crates.io/crates/libdeflate_nrp">crates.io</a><a href="https://github.com/nrp-foundry/libdeflate_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/libdeflate_nrp">Docs</a><a href="https://crates.io/crates/libdeflate_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/libdeflate_nrp">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/miniz_nrp/">miniz_nrp</a></h4><span class="version">v0.4</span></div>
+  <div class="card-top"><h4><a href="crates/miniz_nrp/">miniz_nrp</a></h4><span class="version">v0.4.1</span></div>
   <p class="port">Port of <b>miniz</b> 3.1.0</p>
   <p class="desc">zlib, gzip, raw DEFLATE and .zip archives, bit-identical to miniz at every level and option.</p>
   <ul class="chips"><li class="chip">MIT</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/miniz_nrp">Docs</a><a href="https://crates.io/crates/miniz_nrp">crates.io</a><a href="https://github.com/nrp-foundry/miniz_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/miniz_nrp">Docs</a><a href="https://crates.io/crates/miniz_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/miniz_nrp">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/zstd_nrp/">zstd_nrp</a></h4><span class="version">v0.4</span></div>
+  <div class="card-top"><h4><a href="crates/zstd_nrp/">zstd_nrp</a></h4><span class="version">v0.4.1</span></div>
   <p class="port">Port of <b>zstd</b> 1.5.7</p>
   <p class="desc">Zstandard frames bit-identical to zstd at every level, bounded-window streaming and dictionary training.</p>
   <ul class="chips"><li class="chip">BSD-3-Clause OR GPL-2.0-only</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/zstd_nrp">Docs</a><a href="https://crates.io/crates/zstd_nrp">crates.io</a><a href="https://github.com/nrp-foundry/zstd_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/zstd_nrp">Docs</a><a href="https://crates.io/crates/zstd_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/zstd_nrp">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/zfp_nrp/">zfp_nrp</a></h4><span class="version">v0.4</span></div>
+  <div class="card-top"><h4><a href="crates/zfp_nrp/">zfp_nrp</a></h4><span class="version">v0.4.1</span></div>
   <p class="port">Port of <b>zfp</b> 1.0.1</p>
   <p class="desc">ZFP for 1D–4D float and integer blocks and whole fields, bit-identical to zfp for 2D f32.</p>
   <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/zfp_nrp">Docs</a><a href="https://crates.io/crates/zfp_nrp">crates.io</a><a href="https://github.com/nrp-foundry/zfp_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/zfp_nrp">Docs</a><a href="https://crates.io/crates/zfp_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/zfp_nrp">GitHub</a></div>
 </article></div></div><div class="category" id="images"><div class="category-head"><h3>Images & textures</h3><p>Image files, OpenEXR and GPU block compression.</p></div><div class="cards"><article class="card">
-  <div class="card-top"><h4><a href="crates/stb_image_nrp/">stb_image_nrp</a></h4><span class="version">v0.4</span></div>
+  <div class="card-top"><h4><a href="crates/stb_image_nrp/">stb_image_nrp</a></h4><span class="version">v0.4.1</span></div>
   <p class="port">Port of <b>stb_image.h</b> 2.32</p>
   <p class="desc">PNG, BMP, JPEG, GIF, TGA, PSD, PNM, HDR and PIC readers: the same pixels and refusals as stb_image.h.</p>
   <ul class="chips"><li class="chip">MIT OR Unlicense</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/stb_image_nrp">Docs</a><a href="https://crates.io/crates/stb_image_nrp">crates.io</a><a href="https://github.com/nrp-foundry/stb_image_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/stb_image_nrp">Docs</a><a href="https://crates.io/crates/stb_image_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/stb_image_nrp">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/stb_image_write_nrp/">stb_image_write_nrp</a></h4><span class="version">v0.4</span></div>
+  <div class="card-top"><h4><a href="crates/stb_image_write_nrp/">stb_image_write_nrp</a></h4><span class="version">v0.4.1</span></div>
   <p class="port">Port of <b>stb_image_write.h</b> 1.18</p>
   <p class="desc">All five stb_image_write.h writers, byte for byte, plus a 16-bit PNG writer.</p>
   <ul class="chips"><li class="chip">MIT OR Unlicense</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/stb_image_write_nrp">Docs</a><a href="https://crates.io/crates/stb_image_write_nrp">crates.io</a><a href="https://github.com/nrp-foundry/stb_image_write_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/stb_image_write_nrp">Docs</a><a href="https://crates.io/crates/stb_image_write_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/stb_image_write_nrp">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/tinyexr_nrp/">tinyexr_nrp</a></h4><span class="version">v0.5</span></div>
+  <div class="card-top"><h4><a href="crates/tinyexr_nrp/">tinyexr_nrp</a></h4><span class="version">v0.5.1</span></div>
   <p class="port">Port of <b>tinyexr</b> 3.4.0</p>
   <p class="desc">OpenEXR files byte for byte as tinyexr writes them, every compression including DWAA, DWAB and ZFP.</p>
   <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/tinyexr_nrp">Docs</a><a href="https://crates.io/crates/tinyexr_nrp">crates.io</a><a href="https://github.com/nrp-foundry/tinyexr_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/tinyexr_nrp">Docs</a><a href="https://crates.io/crates/tinyexr_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/tinyexr_nrp">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/openexr_nrp/">openexr_nrp</a></h4><span class="version">v0.4</span></div>
+  <div class="card-top"><h4><a href="crates/openexr_nrp/">openexr_nrp</a></h4><span class="version">v0.4.1</span></div>
   <p class="port">Port of <b>OpenEXRCore</b> 3.5.4</p>
   <p class="desc">DWAA, DWAB and OpenEXRCore&#39;s half, RLE, ZIP and Huffman codecs, identical on every processor.</p>
   <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/openexr_nrp">Docs</a><a href="https://crates.io/crates/openexr_nrp">crates.io</a><a href="https://github.com/nrp-foundry/openexr_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/openexr_nrp">Docs</a><a href="https://crates.io/crates/openexr_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/openexr_nrp">GitHub</a></div>
 </article><article class="card card-wide">
-  <div class="card-top"><h4><a href="crates/rustbcx/">rustbcx</a></h4><span class="version">v0.9</span></div>
+  <div class="card-top"><h4><a href="crates/rustbcx/">rustbcx</a></h4><span class="version">v0.9.1</span></div>
   <p class="port">Port of <b>bc7enc_rdo</b> and related encoders</p>
   <p class="desc">BC1–BC7 and BC6H texture compression, bit-identical to bc7enc_rdo and friends, to .dds, .ktx and .ktx2.</p>
   <ul class="chips"><li class="chip">Apache-2.0</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/rustbcx">Docs</a><a href="https://crates.io/crates/rustbcx">crates.io</a><a href="https://github.com/nrp-foundry/rustbcx">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/rustbcx">Docs</a><a href="https://crates.io/crates/rustbcx">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/rustbcx">GitHub</a></div>
 </article></div></div><div class="category" id="audio-video"><div class="category-head"><h3>Audio & video</h3><p>Ogg, Vorbis, Theora and the OPL3 FM chip.</p></div><div class="cards"><article class="card">
-  <div class="card-top"><h4><a href="crates/ogg_nrp/">ogg_nrp</a></h4><span class="version">v0.3</span></div>
+  <div class="card-top"><h4><a href="crates/ogg_nrp/">ogg_nrp</a></h4><span class="version">v0.3.1</span></div>
   <p class="port">Port of <b>libogg</b> 1.3.5</p>
   <p class="desc">Ogg pages, packets and bit packers byte for byte as libogg, with multiplexing and seeking.</p>
   <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/ogg_nrp">Docs</a><a href="https://crates.io/crates/ogg_nrp">crates.io</a><a href="https://github.com/nrp-foundry/ogg_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/ogg_nrp">Docs</a><a href="https://crates.io/crates/ogg_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/ogg_nrp">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/rustb-vorbis/">rustb-vorbis</a></h4><span class="version">v0.3</span></div>
+  <div class="card-top"><h4><a href="crates/rustb-vorbis/">rustb-vorbis</a></h4><span class="version">v0.3.1</span></div>
   <p class="port">Port of <b>stb_vorbis</b> 1.22</p>
   <p class="desc">Ogg Vorbis decoded sample for sample as stb_vorbis, 9 to 18% faster than its best C build.</p>
   <ul class="chips"><li class="chip">MIT OR Unlicense</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/rustb-vorbis">Docs</a><a href="https://crates.io/crates/rustb-vorbis">crates.io</a><a href="https://github.com/nrp-foundry/rustb-vorbis">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/rustb-vorbis">Docs</a><a href="https://crates.io/crates/rustb-vorbis">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/rustb-vorbis">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/theora_nrp/">theora_nrp</a></h4><span class="version">v0.3</span></div>
+  <div class="card-top"><h4><a href="crates/theora_nrp/">theora_nrp</a></h4><span class="version">v0.3.1</span></div>
   <p class="port">Port of <b>libtheora</b> 1.1.1 (libtheoradec)</p>
   <p class="desc">Theora video picture for picture as libtheora, about 30% faster than its plain C, with .ogv playback and seeking.</p>
   <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/theora_nrp">Docs</a><a href="https://crates.io/crates/theora_nrp">crates.io</a><a href="https://github.com/nrp-foundry/theora_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/theora_nrp">Docs</a><a href="https://crates.io/crates/theora_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/theora_nrp">GitHub</a></div>
 </article><article class="card">
-  <div class="card-top"><h4><a href="crates/opal_nrp/">opal_nrp</a></h4><span class="version">v0.3</span></div>
+  <div class="card-top"><h4><a href="crates/opal_nrp/">opal_nrp</a></h4><span class="version">v0.3.1</span></div>
   <p class="port">Port of <b>opal</b> 3.0.0</p>
   <p class="desc">The Yamaha OPL3 sample for sample as opal, with DRO, IMF, HSC, CMF, RAD and VGM players.</p>
   <ul class="chips"><li class="chip">MIT</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/opal_nrp">Docs</a><a href="https://crates.io/crates/opal_nrp">crates.io</a><a href="https://github.com/nrp-foundry/opal_nrp">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/opal_nrp">Docs</a><a href="https://crates.io/crates/opal_nrp">crates.io</a><a href="https://github.com/stkeights/nrp-foundry/tree/main/crates/opal_nrp">GitHub</a></div>
 </article></div></div></div></section><section class="section" id="graph"><div class="wrap">
   <div class="section-head"><span class="stamp">One foundry</span><h2>How they fit together</h2>
   <p>The ports build on each other the way their originals do: tinyexr's ZIP is miniz's, OpenEXR's DWA is libdeflate's, and rustbcx reads every image the others can.</p></div>
@@ -221,7 +221,7 @@
 <circle cx="256" cy="256" r="167" fill="none" stroke="url(#ft-rim)" stroke-width="4"/>
 <circle cx="256" cy="256" r="232" fill="none" stroke="#9c8470" stroke-opacity=".35" stroke-width="2"/></svg><span class="brand-name">NRP <span>Foundry</span></span></a>
       <p>Native Rust ports of the C libraries software is built on: the same output as the originals, in safe Rust. Each crate keeps its original's licence and copyright notices.</p>
-      <p style="margin-top:12px"><a href="https://github.com/nrp-foundry">github.com/nrp-foundry</a></p>
+      <p style="margin-top:12px"><a href="https://github.com/stkeights/nrp-foundry">github.com/stkeights/nrp-foundry</a></p>
     </div>
     <div><h2>Compression</h2><ul><li><a href="crates/libdeflate_nrp/">libdeflate_nrp</a></li><li><a href="crates/miniz_nrp/">miniz_nrp</a></li><li><a href="crates/zstd_nrp/">zstd_nrp</a></li><li><a href="crates/zfp_nrp/">zfp_nrp</a></li></ul></div><div><h2>Images & textures</h2><ul><li><a href="crates/stb_image_nrp/">stb_image_nrp</a></li><li><a href="crates/stb_image_write_nrp/">stb_image_write_nrp</a></li><li><a href="crates/tinyexr_nrp/">tinyexr_nrp</a></li><li><a href="crates/openexr_nrp/">openexr_nrp</a></li><li><a href="crates/rustbcx/">rustbcx</a></li></ul></div><div><h2>Audio & video</h2><ul><li><a href="crates/ogg_nrp/">ogg_nrp</a></li><li><a href="crates/rustb-vorbis/">rustb-vorbis</a></li><li><a href="crates/theora_nrp/">theora_nrp</a></li><li><a href="crates/opal_nrp/">opal_nrp</a></li></ul></div>
   </div>

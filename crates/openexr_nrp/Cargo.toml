@@ -1,11 +1,12 @@
 [package]
 name = "openexr_nrp"
 description = "OpenEXR's DWAA/DWAB and core codecs (half, RLE, ZIP, Huffman) in pure, safe no_std Rust, bit-identical to OpenEXRCore on x86-64."
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 rust-version = "1.100"
 license = "BSD-3-Clause"
-repository = "https://github.com/stkeigh/nrp-foundry"
+repository = "https://github.com/stkeights/nrp-foundry"
+homepage = "https://stkeights.github.io/nrp-foundry/crates/openexr_nrp/"
 readme = "README.md"
 keywords = ["openexr", "exr", "dwaa", "dwab", "no-std"]
 categories = ["compression", "multimedia::images", "no-std"]
@@ -34,9 +35,6 @@ required-features = ["dwa"]
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
-
-[profile.test]
-opt-level = 2
 
 [lints.rust]
 # No unsafe code in the library, its tests, examples or benchmarks.

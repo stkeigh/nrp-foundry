@@ -1,8 +1,8 @@
 //! Builds the NRP Foundry site into `../docs`, which GitHub Pages serves.
 //!
 //! `cargo run` from `generator/` rewrites `docs/` completely. Every link is relative, so the
-//! site works at an organisation's root (`https://nrp-foundry.github.io/`) or under a
-//! repository's path.
+//! site works at an organisation's root or under a repository's path
+//! (`https://stkeights.github.io/nrp-foundry/`).
 
 mod brand;
 mod content;
@@ -15,7 +15,7 @@ use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-const ORG: &str = "https://github.com/nrp-foundry";
+const ORG: &str = "https://github.com/stkeights/nrp-foundry";
 const SITE_NAME: &str = "NRP Foundry";
 const FONTS: &str = "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap";
 
@@ -104,7 +104,7 @@ fn head(title: &str, description: &str, root: &str) -> String {
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://nrp-foundry.github.io/assets/og.png">
+<meta property="og:image" content="https://stkeights.github.io/nrp-foundry/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The NRP Foundry logo: a cast-iron cog around a pour of molten metal">
@@ -169,7 +169,7 @@ fn footer(root: &str) -> String {
     <div class="about">
       <a class="brand" href="{root}">{mark}<span class="brand-name">NRP <span>Foundry</span></span></a>
       <p>Native Rust ports of the C libraries software is built on: the same output as the originals, in safe Rust. Each crate keeps its original's licence and copyright notices.</p>
-      <p style="margin-top:12px"><a href="{ORG}">github.com/nrp-foundry</a></p>
+      <p style="margin-top:12px"><a href="{ORG}">github.com/stkeights/nrp-foundry</a></p>
     </div>
     {cols}
   </div>
@@ -318,7 +318,7 @@ fn card(c: &Crate, root: &str) -> String {
   <p class="port">Port of <b>{up}</b> {upv}</p>
   <p class="desc">{desc}</p>
   <ul class="chips"><li class="chip">{lic}</li><li class="chip chip-hot">no_std</li></ul>
-  <div class="card-links"><a href="https://docs.rs/{slug}">Docs</a><a href="https://crates.io/crates/{slug}">crates.io</a><a href="{ORG}/{slug}">GitHub</a></div>
+  <div class="card-links"><a href="https://docs.rs/{slug}">Docs</a><a href="https://crates.io/crates/{slug}">crates.io</a><a href="{ORG}/tree/main/crates/{slug}">GitHub</a></div>
 </article>"#,
         slug = c.slug,
         up = esc(c.upstream.name),
@@ -554,7 +554,7 @@ fn crate_page(c: &Crate) -> String {
         }
         write!(
             body,
-            r#"<p>Measure on your own machine with <code>cargo run --release --example bench</code>; the <a href="{ORG}/{}/blob/main/{}">performance notes</a> say how each figure was made.</p>"#,
+            r#"<p>Measure on your own machine with <code>cargo run --release --example bench</code>; the <a href="{ORG}/blob/main/crates/{}/{}">performance notes</a> say how each figure was made.</p>"#,
             c.slug,
             if c.docs.iter().any(|d| d.0 == "Performance") { "docs/performance.md" } else { "README.md#speed" }
         )
@@ -576,19 +576,18 @@ fn crate_page(c: &Crate) -> String {
     section(&mut doc, "Scope", &body);
 
     let licence = if c.slug == "rustbcx" {
-        format!(r#"<p>Apache License 2.0. The libraries it ports keep their own licences, listed in its <a href="{ORG}/rustbcx/blob/main/docs/credits.md">credits</a>.</p>"#)
+        format!(r#"<p>Apache License 2.0. The libraries it ports keep their own licences, listed in its <a href="{ORG}/blob/main/crates/rustbcx/docs/credits.md">credits</a>.</p>"#)
     } else {
         format!(
-            r#"<p>{}, as {} is. Its <a href="{ORG}/{}/blob/main/LICENSE"><code>LICENSE</code></a> keeps the original's copyright notices.</p>"#,
+            r#"<p>{}, as {} is. Its <a href="{ORG}/blob/main/crates/{}/LICENSE"><code>LICENSE</code></a> keeps the original's copyright notices.</p>"#,
             esc(c.licence),
             esc(up.name),
             c.slug
         )
     };
     let licence = format!(
-        r#"{licence}<p>Bug reports are welcome, above all anything the crate does differently from {}: that is the kind of bug these ports exist to rule out. <a href="{ORG}/{}/issues">Open an issue</a>.</p>"#,
-        esc(up.name),
-        c.slug
+        r#"{licence}<p>Bug reports are welcome, above all anything the crate does differently from {}: that is the kind of bug these ports exist to rule out. <a href="{ORG}/issues">Open an issue</a>.</p>"#,
+        esc(up.name)
     );
     section(&mut doc, "Licence", &licence);
 
@@ -621,7 +620,7 @@ fn crate_page(c: &Crate) -> String {
   <div class="panel"><h2>Links</h2><ul class="link-list">
     <li><a href="https://docs.rs/{slug}">{book}API documentation</a></li>
     <li><a href="https://crates.io/crates/{slug}">{boxi}crates.io</a></li>
-    <li><a href="{ORG}/{slug}">{github}Repository</a></li>
+    <li><a href="{ORG}/tree/main/crates/{slug}">{github}Repository</a></li>
 "#,
         slug = c.slug,
         version = c.version,
@@ -635,7 +634,7 @@ fn crate_page(c: &Crate) -> String {
     )
     .unwrap();
     for (label, path) in c.docs {
-        write!(s, r#"<li><a href="{ORG}/{}/blob/main/{path}">{}{label}</a></li>"#, c.slug, icon("file")).unwrap();
+        write!(s, r#"<li><a href="{ORG}/blob/main/crates/{}/{path}">{}{label}</a></li>"#, c.slug, icon("file")).unwrap();
     }
     write!(s, r#"<li><a href="{}">{}The original: {}</a></li></ul></div>"#, esc(up.url), icon("origin"), esc(up.name)).unwrap();
     s.push_str(r#"<nav class="panel toc" aria-label="On this page"><h2>On this page</h2><ol>"#);
@@ -694,7 +693,7 @@ fn strip_md(s: &str) -> String {
 
 fn not_found_page() -> String {
     // A 404 can be served from any depth, so its links are absolute to the site's root.
-    let root = "/";
+    let root = "/nrp-foundry/";
     let mut s = head("Page not found — NRP Foundry", "This page was not cast.", root);
     s.push_str(&header(root, ""));
     let mut list = String::new();

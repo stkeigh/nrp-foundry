@@ -1,5 +1,6 @@
 [workspace]
 resolver = "3"
+exclude = ["site/generator"]
 members = [
     "crates/libdeflate_nrp",
     "crates/miniz_nrp",
@@ -15,3 +16,6 @@ members = [
     "crates/zfp_nrp",
     "crates/zstd_nrp",
 ]
+
+[profile.test]
+opt-level = 2

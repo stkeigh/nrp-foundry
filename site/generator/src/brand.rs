@@ -35,7 +35,7 @@ fn social_card() -> String {
     <div style="font:600 18px 'Fira Sans';letter-spacing:.22em;color:#8f8174">NATIVE RUST PORTS · _NRP</div>
     <div style="font:400 96px/1 'Alfa Slab One';margin:22px 0 26px">NRP <span style="color:#ffc832">Foundry</span></div>
     <div style="font:400 34px/1.4 'Source Serif 4';color:#c4b7a9">C libraries, recast in Rust.<br>The same bytes as the originals,<br>in safe <span style="font-family:'Fira Mono';font-size:30px">#![no_std]</span> Rust.</div>
-    <div style="font:500 24px 'Fira Mono';color:#ffb347;margin-top:34px">nrp-foundry.github.io</div>
+    <div style="font:500 24px 'Fira Mono';color:#ffb347;margin-top:34px">stkeights.github.io/nrp-foundry</div>
   </div>
 </div>"##,
         logo = logo::full("og", false).replacen("<svg ", r#"<svg width="440" height="440" "#, 1),

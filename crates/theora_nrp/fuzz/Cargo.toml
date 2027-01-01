@@ -1,0 +1,28 @@
+[package]
+name = "theora_nrp-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+theora_nrp = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "decode_ogv"
+path = "fuzz_targets/decode_ogv.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "raw_packets_and_color"
+path = "fuzz_targets/raw_packets_and_color.rs"
+test = false
+doc = false
+bench = false

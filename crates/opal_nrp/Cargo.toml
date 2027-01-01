@@ -1,11 +1,12 @@
 [package]
 name = "opal_nrp"
 description = "A YMF262 (OPL3) FM synthesis emulator in pure, safe, no_std Rust: a native port of opal, sample for sample, with players for DRO, IMF, HSC, CMF, VGM and RAD music."
-version = "0.3.0"
+version = "0.3.1"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT"
-repository = "https://github.com/stkeigh/nrp-foundry"
+repository = "https://github.com/stkeights/nrp-foundry"
+homepage = "https://stkeights.github.io/nrp-foundry/crates/opal_nrp/"
 readme = "README.md"
 keywords = ["opl3", "adlib", "fm-synthesis", "emulator", "no-std"]
 categories = ["multimedia::audio", "emulators", "game-development", "no-std"]
@@ -20,9 +21,6 @@ vgz = ["dep:miniz_nrp"]
 
 [dependencies]
 miniz_nrp = { path = "../miniz_nrp", version = "0.4.0", optional = true, default-features = false }
-
-[profile.test]
-opt-level = 2
 
 [lints.rust]
 # No unsafe code in the library, its tests, examples or benchmarks.

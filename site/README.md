@@ -1,6 +1,6 @@
 # NRP Foundry website
 
-The landing page and crate pages for [NRP Foundry](https://github.com/nrp-foundry): native Rust
+The landing page and crate pages for [NRP Foundry](https://github.com/stkeights/nrp-foundry) (<https://stkeights.github.io/nrp-foundry/>): native Rust
 ports of C libraries.
 
 The site is plain HTML and CSS in [`docs/`](docs), which GitHub Pages serves. It is built by a

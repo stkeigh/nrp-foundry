@@ -1,11 +1,12 @@
 [package]
 name = "tinyexr_nrp"
 description = "OpenEXR files read and written in pure, safe Rust: a native port of tinyexr, bit-identical to it, with DWAA and DWAB as OpenEXR has them."
-version = "0.5.0"
+version = "0.5.1"
 edition = "2024"
 rust-version = "1.100"
 license = "BSD-3-Clause"
-repository = "https://github.com/stkeigh/nrp-foundry"
+repository = "https://github.com/stkeights/nrp-foundry"
+homepage = "https://stkeights.github.io/nrp-foundry/crates/tinyexr_nrp/"
 readme = "README.md"
 keywords = ["exr", "openexr", "hdr", "image", "tinyexr"]
 categories = ["multimedia::images", "encoding", "no-std"]
@@ -29,9 +30,6 @@ openexr_nrp = { path = "../openexr_nrp", version = "0.4.0", default-features = f
 [[example]]
 name = "stream_exr"
 required-features = ["std"]
-
-[profile.test]
-opt-level = 2
 
 [lints.rust]
 # No unsafe code in the library, its tests, examples or benchmarks.

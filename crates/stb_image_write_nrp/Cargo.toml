@@ -1,0 +1,52 @@
+[package]
+name = "stb_image_write_nrp"
+description = "PNG, BMP, TGA, HDR and JPEG writers in pure, safe Rust: a native port of stb_image_write.h, bit-identical to it."
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Unlicense"
+repository = "https://github.com/stkeigh/nrp-foundry"
+readme = "README.md"
+keywords = ["png", "jpeg", "bmp", "tga", "stb"]
+categories = ["multimedia::images", "encoding", "no-std"]
+exclude = [".github/", "compare/", "clippy.toml", "fuzz/", "rust-toolchain.toml"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[[example]]
+name = "write_png16"
+required-features = ["std"]
+
+[features]
+default = ["std"]
+std = []
+miniz = ["dep:miniz_nrp"]
+libdeflate = ["dep:libdeflate_nrp"]
+
+[dependencies]
+libdeflate_nrp = { path = "../libdeflate_nrp", version = "0.4.0", optional = true, default-features = false }
+miniz_nrp = { path = "../miniz_nrp", version = "0.4.0", optional = true, default-features = false }
+
+[dev-dependencies]
+libdeflate_nrp = { version = "0.4.0", path = "../libdeflate_nrp" }
+miniz_nrp = { version = "0.4.0", path = "../miniz_nrp" }
+
+[profile.test]
+opt-level = 2
+
+[lints.rust]
+# No unsafe code in the library, its tests, examples or benchmarks.
+unsafe_code = "forbid"
+missing_docs = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(docsrs)'] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Integer and float conversions that narrow or reinterpret are the codec's arithmetic, as they
+# are in the original's C; each is deliberate, so these four are not flagged.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"

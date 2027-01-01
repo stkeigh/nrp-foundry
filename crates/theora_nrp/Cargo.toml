@@ -1,0 +1,59 @@
+[package]
+name = "theora_nrp"
+description = "A Theora video decoder in pure, safe Rust: a native port of Xiph.Org's libtheora decoder, picture for picture, with its post-processing filters."
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.100"
+license = "BSD-3-Clause"
+repository = "https://github.com/stkeigh/nrp-foundry"
+readme = "README.md"
+keywords = ["theora", "video", "decoder", "xiph", "ogg"]
+categories = ["multimedia::video", "multimedia::encoding", "game-development", "no-std"]
+exclude = ["tests/", "compare/", ".github/", "clippy.toml", "rust-toolchain.toml", "fuzz/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["std"]
+std = ["ogg_nrp/std"]
+
+[dependencies]
+ogg_nrp = { path = "../ogg_nrp", version = "0.3.0", default-features = false }
+
+[[example]]
+name = "dump"
+required-features = ["std"]
+
+[[example]]
+name = "craft"
+required-features = ["std"]
+
+[[example]]
+name = "ogv_seek"
+required-features = ["std"]
+
+[profile.test]
+opt-level = 2
+
+[lints.rust]
+# No unsafe code in the library, its tests or examples.
+unsafe_code = "forbid"
+missing_docs = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(docsrs)'] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Integer and float conversions that narrow or reinterpret are the codec's arithmetic, as they
+# are in the original's C; each is deliberate, so these four are not flagged.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+# The inner loops are libtheora's macros, inlined as they are there.
+inline_always = "allow"
+# libtheora's longest functions are kept whole, as the examples' runs of the comparison are.
+too_many_lines = "allow"
+# Flags clear pairs of names such as the planes' ystride and xstride.
+similar_names = "allow"

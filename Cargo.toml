@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/libdeflate_nrp",
+    "crates/miniz_nrp",
+    "crates/ogg_nrp",
+    "crates/opal_nrp",
+    "crates/openexr_nrp",
+    "crates/rustb-vorbis",
+    "crates/rustbcx",
+    "crates/stb_image_nrp",
+    "crates/stb_image_write_nrp",
+    "crates/theora_nrp",
+    "crates/tinyexr_nrp",
+    "crates/zfp_nrp",
+    "crates/zstd_nrp",
+]

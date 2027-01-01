@@ -1,0 +1,97 @@
+[package]
+name = "rustbcx"
+description = "Deterministic BC1 to BC7 GPU texture compression in pure, safe Rust: bit-identical ports of bc7enc_rdo and related encoders, with DDS and KTX output."
+version = "0.9.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+repository = "https://github.com/stkeigh/nrp-foundry"
+readme = "README.md"
+keywords = ["bc7", "bc6h", "dds", "texture", "compression"]
+categories = ["compression", "graphics", "game-development"]
+exclude = [
+    ".github/",
+    ".git-blame-ignore-revs",
+    "compare/",
+    "clippy.toml",
+    "rust-toolchain.toml",
+    "tests/",
+    "fuzz/",
+]
+
+[package.metadata.docs.rs]
+features = ["std", "dds", "ktx", "zlib", "zstd", "image-io", "exr"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+miniz_nrp = { path = "../miniz_nrp", version = "0.4.0", optional = true, default-features = false }
+stb_image_nrp = { path = "../stb_image_nrp", version = "0.4.0", optional = true, default-features = false }
+stb_image_write_nrp = { path = "../stb_image_write_nrp", version = "0.4.0", optional = true, default-features = false }
+tinyexr_nrp = { path = "../tinyexr_nrp", version = "0.5.0", optional = true, default-features = false, features = ["dwa", "zfp"] }
+zstd_nrp = { path = "../zstd_nrp", version = "0.4.0", optional = true, default-features = false }
+
+[features]
+default = ["std", "dds", "ktx", "zlib", "zstd", "image-io", "exr"]
+# Multithreading (`std::thread`), filesystem `load`/`save` helpers, and `std::io` streaming APIs.
+std = [
+    "miniz_nrp?/std",
+    "stb_image_nrp?/std",
+    "stb_image_write_nrp?/std",
+    "tinyexr_nrp?/std",
+    "zstd_nrp?/std",
+]
+# DirectDraw Surface (`.dds`) container reading and writing.
+dds = []
+# Khronos Texture (`.ktx` and `.ktx2`) container reading and writing.
+ktx = []
+# zlib supercompression for `.ktx2` files (and `pub use miniz`).
+zlib = ["dep:miniz_nrp"]
+# Zstandard supercompression for `.ktx2` files (and `pub use zstd`).
+zstd = ["dep:zstd_nrp"]
+# Raster image file I/O (`.png`, `.bmp`, `.jpg`, `.hdr`, etc., and `pub use stb_image` / `stb_image_write`).
+image-io = ["dep:stb_image_nrp", "dep:stb_image_write_nrp"]
+# OpenEXR (`.exr`) HDR image I/O (and `pub use tinyexr`).
+exr = ["dep:tinyexr_nrp"]
+# The hottest loops written with `std::simd`, which needs a nightly compiler. The blocks are
+# the same with and without it.
+nightly-simd = []
+
+[[example]]
+name = "bench"
+required-features = ["std"]
+
+[[example]]
+name = "dump"
+required-features = ["std", "dds"]
+
+[[example]]
+name = "files"
+required-features = ["std", "dds", "ktx", "zlib", "zstd", "exr"]
+
+[[example]]
+name = "normal_and_cutout"
+required-features = ["std", "dds", "ktx"]
+
+[profile.test]
+opt-level = 2
+
+[lints.rust]
+# No unsafe code in the library, its tests, examples or benchmarks.
+unsafe_code = "forbid"
+missing_docs = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(docsrs)'] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Integer and float conversions that narrow or reinterpret are the codec's arithmetic, as they
+# are in the original's C; each is deliberate, so these four are not flagged.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+# Flags clear pairs of names such as max_ac and max_dc, or runs and rune.
+similar_names = "allow"
+# The encoders compare errors and values exactly, and take midpoints as (a + b) / 2, as the
+# originals do; an epsilon or `midpoint` would change which blocks they choose.
+float_cmp = "allow"
+manual_midpoint = "allow"
